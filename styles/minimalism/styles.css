@@ -1,0 +1,262 @@
+/* Minimalism - Clean & Simple */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --black: #111111;
+    --white: #ffffff;
+    --gray: #888888;
+    --light: #f8f8f8;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Header */
+.header {
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--light);
+}
+
+.header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.back-link {
+    color: var(--gray);
+}
+
+.logo {
+    font-weight: 500;
+    letter-spacing: 0.05em;
+}
+
+.phone {
+    font-weight: 500;
+    color: var(--gray);
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 0.875rem 2rem;
+    font-weight: 500;
+    border: 1px solid var(--black);
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    background: var(--black);
+    color: var(--white);
+}
+
+.btn-large {
+    padding: 1rem 3rem;
+}
+
+/* Hero */
+.hero {
+    padding: 8rem 0 6rem;
+    text-align: center;
+}
+
+.hero-tag {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--gray);
+    margin-bottom: 2rem;
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+}
+
+.hero-desc {
+    color: var(--gray);
+    margin-bottom: 3rem;
+    line-height: 1.8;
+}
+
+/* Sections */
+.section {
+    padding: 5rem 0;
+    border-top: 1px solid var(--light);
+}
+
+h2 {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 3rem;
+}
+
+/* Grades */
+.grades-grid {
+    display: flex;
+    gap: 1px;
+    background: var(--light);
+}
+
+.grade-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3rem 2rem;
+    background: var(--white);
+    transition: all 0.2s ease;
+}
+
+.grade-item:hover,
+.grade-item.active {
+    background: var(--black);
+    color: var(--white);
+}
+
+.grade-num {
+    font-size: 2rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+}
+
+.grade-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.5;
+}
+
+/* Tours */
+.tours-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.tour-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--light);
+    transition: padding-left 0.2s ease;
+}
+
+.tour-item:hover {
+    padding-left: 1rem;
+}
+
+.tour-name {
+    font-weight: 500;
+}
+
+.tour-price {
+    color: var(--gray);
+}
+
+.link-all {
+    display: block;
+    margin-top: 2rem;
+    color: var(--gray);
+    font-size: 0.875rem;
+}
+
+.link-all:hover {
+    color: var(--black);
+}
+
+/* Features */
+.features-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.features-list li {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--light);
+    font-weight: 500;
+}
+
+/* Reviews */
+.review {
+    padding: 2rem 0;
+}
+
+.review p {
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+}
+
+.review cite {
+    font-style: normal;
+    color: var(--gray);
+}
+
+/* CTA */
+.cta {
+    padding: 6rem 0;
+    text-align: center;
+    border-top: 1px solid var(--light);
+}
+
+.cta p {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 2rem;
+}
+
+/* Footer */
+.footer {
+    padding: 2rem 0;
+    border-top: 1px solid var(--light);
+}
+
+.footer .container {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--gray);
+    letter-spacing: 0.1em;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .grades-grid {
+        flex-direction: column;
+    }
+
+    .features-list {
+        grid-template-columns: 1fr;
+    }
+}

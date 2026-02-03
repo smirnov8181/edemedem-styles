@@ -1,0 +1,360 @@
+/* Swiss Design - International Typographic Style */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --black: #000000;
+    --white: #ffffff;
+    --red: #ff0000;
+    --gray: #666666;
+    --light: #f5f5f5;
+}
+
+body {
+    font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background: var(--white);
+    color: var(--black);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Header */
+.header {
+    padding: 2rem 0;
+    border-bottom: 2px solid var(--black);
+}
+
+.header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.back-link {
+    font-size: 0.875rem;
+}
+
+.logo {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.phone {
+    font-weight: 500;
+}
+
+/* Hero */
+.hero {
+    padding: 4rem 0;
+    border-bottom: 2px solid var(--black);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 4rem;
+    align-items: end;
+    margin-bottom: 3rem;
+}
+
+.overline {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: 1rem;
+    color: var(--gray);
+}
+
+.hero h1 {
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+}
+
+.hero-right p {
+    margin-bottom: 2rem;
+    color: var(--gray);
+}
+
+.stats-bar {
+    display: flex;
+    gap: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--light);
+}
+
+.stat strong {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-right: 0.5rem;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 1rem 2rem;
+    font-weight: 700;
+    border: 2px solid var(--black);
+    transition: all 0.2s;
+}
+
+.btn:hover {
+    background: var(--black);
+    color: var(--white);
+}
+
+.btn-dark {
+    background: var(--black);
+    color: var(--white);
+}
+
+.btn-dark:hover {
+    background: var(--red);
+    border-color: var(--red);
+}
+
+.link {
+    font-weight: 500;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 2px;
+}
+
+.link:hover {
+    color: var(--red);
+}
+
+/* Sections */
+.section {
+    padding: 4rem 0;
+    border-bottom: 2px solid var(--black);
+}
+
+.section-dark {
+    background: var(--black);
+    color: var(--white);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 3rem;
+}
+
+h2 {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: 500;
+}
+
+.section-num {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--red);
+}
+
+/* Grids */
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--black);
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+/* Cards */
+.card {
+    background: var(--white);
+    padding: 2rem;
+    position: relative;
+}
+
+.card-accent {
+    background: var(--red);
+    color: var(--white);
+}
+
+.card-accent .link {
+    color: var(--white);
+}
+
+.badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 0.625rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.card-num {
+    display: block;
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 1rem;
+}
+
+.card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 1rem;
+}
+
+.card p {
+    font-size: 0.875rem;
+    color: var(--gray);
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+}
+
+.card-accent p {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Tours List */
+.tours-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.tour-row {
+    display: grid;
+    grid-template-columns: 60px 1fr auto;
+    gap: 2rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    align-items: center;
+    transition: padding-left 0.2s;
+}
+
+.tour-row:hover {
+    padding-left: 1rem;
+}
+
+.tour-num {
+    font-size: 0.75rem;
+    color: var(--red);
+    font-weight: 700;
+}
+
+.tour-name {
+    font-weight: 500;
+}
+
+.tour-price {
+    font-weight: 700;
+}
+
+/* Features */
+.feature {
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--light);
+}
+
+.feature span {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--red);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.feature h4 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.feature p {
+    color: var(--gray);
+    font-size: 0.875rem;
+}
+
+/* CTA */
+.cta {
+    padding: 4rem 0;
+    border-bottom: 2px solid var(--black);
+}
+
+.cta-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cta h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-transform: none;
+}
+
+/* Footer */
+.footer {
+    padding: 2rem 0;
+}
+
+.footer .container {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.875rem;
+    color: var(--gray);
+}
+
+@media (max-width: 900px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .stats-bar {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .grid-3 {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .cta-grid {
+        flex-direction: column;
+        gap: 2rem;
+        text-align: center;
+    }
+
+    .footer .container {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+    }
+}

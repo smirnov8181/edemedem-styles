@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЕдемЕдем — Витрина UI Стилей</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #0a0a0a;
+            --card-bg: #141414;
+            --border: #2a2a2a;
+            --text: #ffffff;
+            --text-muted: #888888;
+            --accent: #3b82f6;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header */
+        header {
+            padding: 2rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .badge {
+            background: var(--accent);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 6rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Styles Grid */
+        .styles-section {
+            padding: 4rem 0;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+        }
+
+        .styles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Style Card */
+        .style-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .style-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.1);
+        }
+
+        .style-preview {
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .style-card-content {
+            padding: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .style-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .style-desc {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .style-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .status-ready {
+            color: #22c55e;
+        }
+
+        .status-coming {
+            color: var(--text-muted);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        /* Preview Styles */
+
+        /* Glassmorphism */
+        .preview-glassmorphism {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .preview-glassmorphism::before {
+            content: '';
+            width: 120px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Neumorphism */
+        .preview-neumorphism {
+            background: #e0e5ec;
+        }
+
+        .preview-neumorphism::before {
+            content: '';
+            width: 100px;
+            height: 100px;
+            border-radius: 20px;
+            background: #e0e5ec;
+            box-shadow: 8px 8px 16px #b8bec7, -8px -8px 16px #ffffff;
+        }
+
+        /* Claymorphism */
+        .preview-claymorphism {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        }
+
+        .preview-claymorphism::before {
+            content: '';
+            width: 100px;
+            height: 70px;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            border-radius: 20px;
+            box-shadow:
+                0 10px 30px rgba(255, 154, 158, 0.4),
+                inset 0 -5px 10px rgba(0, 0, 0, 0.1),
+                inset 0 5px 10px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Brutalism */
+        .preview-brutalism {
+            background: #ffffff;
+        }
+
+        .preview-brutalism::before {
+            content: 'BOLD';
+            font-family: 'Inter', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: #000;
+            padding: 1rem 2rem;
+            border: 4px solid #000;
+            background: #ffff00;
+            box-shadow: 6px 6px 0 #000;
+        }
+
+        /* Minimalism */
+        .preview-minimalism {
+            background: #fafafa;
+        }
+
+        .preview-minimalism::before {
+            content: '';
+            width: 80px;
+            height: 2px;
+            background: #000;
+        }
+
+        .preview-minimalism::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #000;
+            margin-top: 30px;
+        }
+
+        /* Flat Design */
+        .preview-flat {
+            background: #3498db;
+        }
+
+        .preview-flat::before {
+            content: '';
+            display: flex;
+            gap: 8px;
+        }
+
+        .preview-flat .flat-shapes {
+            display: flex;
+            gap: 12px;
+        }
+
+        .flat-shape {
+            width: 50px;
+            height: 50px;
+        }
+
+        .flat-shape:nth-child(1) {
+            background: #e74c3c;
+            border-radius: 50%;
+        }
+
+        .flat-shape:nth-child(2) {
+            background: #f1c40f;
+        }
+
+        .flat-shape:nth-child(3) {
+            background: #2ecc71;
+            border-radius: 8px;
+        }
+
+        /* Material Design */
+        .preview-material {
+            background: #f5f5f5;
+        }
+
+        .preview-material::before {
+            content: '';
+            width: 120px;
+            height: 70px;
+            background: #6200ee;
+            border-radius: 4px;
+            box-shadow:
+                0 2px 4px rgba(0, 0, 0, 0.1),
+                0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .preview-material::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: #03dac6;
+            border-radius: 50%;
+            right: 80px;
+            bottom: 40px;
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Retro */
+        .preview-retro {
+            background: #f5f0e6;
+        }
+
+        .preview-retro::before {
+            content: '✦';
+            font-size: 3rem;
+            color: #D4A03A;
+        }
+
+        /* Dark Mode */
+        .preview-dark {
+            background: #0a0a0a;
+        }
+
+        .preview-dark::before {
+            content: '';
+            width: 80px;
+            height: 50px;
+            background: #141414;
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Bento Grid */
+        .preview-bento {
+            background: #000;
+            display: grid;
+            grid-template-columns: repeat(3, 30px);
+            grid-template-rows: repeat(2, 25px);
+            gap: 6px;
+            padding: 20px;
+        }
+
+        .preview-bento::before {
+            content: '';
+            grid-column: span 2;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 6px;
+        }
+
+        .preview-bento::after {
+            content: '';
+            background: #1c1c1e;
+            border-radius: 6px;
+        }
+
+        /* Gradient Mesh */
+        .preview-mesh {
+            background:
+                radial-gradient(at 20% 30%, #ff6b6b 0px, transparent 50%),
+                radial-gradient(at 80% 70%, #48dbfb 0px, transparent 50%),
+                radial-gradient(at 50% 50%, #feca57 0px, transparent 50%);
+            background-color: #f8f9fa;
+        }
+
+        /* Aurora */
+        .preview-aurora {
+            background: #0f0f23;
+        }
+
+        .preview-aurora::before {
+            content: '';
+            width: 120px;
+            height: 60px;
+            background: radial-gradient(ellipse at 50% 50%, rgba(0, 212, 170, 0.4) 0%, transparent 70%);
+            filter: blur(10px);
+        }
+
+        /* Neon Cyberpunk */
+        .preview-neon {
+            background: #0a0a0f;
+        }
+
+        .preview-neon::before {
+            content: 'SYS';
+            font-family: monospace;
+            font-size: 1.5rem;
+            color: #00f0ff;
+            text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff;
+            border: 2px solid #00f0ff;
+            padding: 0.5rem 1rem;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+        }
+
+        /* Swiss Design */
+        .preview-swiss {
+            background: #fff;
+        }
+
+        .preview-swiss::before {
+            content: '';
+            width: 60px;
+            height: 80px;
+            border-left: 4px solid #ff0000;
+            border-bottom: 2px solid #000;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .hero {
+                padding: 4rem 0;
+            }
+
+            .styles-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">ЕДЕМ<span>ЕДЕМ</span></div>
+                <div class="badge">UI Style Showcase</div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Один лендинг,<br><span>13 стилей дизайна</span></h1>
+                <p>Выберите стиль, чтобы увидеть как один и тот же контент выглядит в разных дизайн-системах</p>
+            </div>
+        </section>
+
+        <section class="styles-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-title">Доступные стили</span>
+                </div>
+
+                <div class="styles-grid">
+                    <a href="styles/glassmorphism/index.html" class="style-card">
+                        <div class="style-preview preview-glassmorphism"></div>
+                        <div class="style-card-content">
+                            <h3 class="style-name">Glassmorphism</h3>
+                            <p class="style-desc">Стеклянные карточки с blur эффектом и прозрачностью</p>
+                            <span class="style-status status-ready">
+                                <span class="status-dot"></span>
+                                Готово
+                            </span>
+                        </div>
+                    </a>
+
+                    <a href="styles/neumorphism/index.html" class="style-card">
+                        <div class="style-preview preview-neumorphism"></div>
+                        <div class="style-card-content">
+                            <h3 class="style-name">Neumorphism</h3>
+                            <p class="style-desc">Мягкие тени, "выдавленные" элементы</p>
+                            <span class="style-status status-ready">
+                                <span class="status-dot"></span>
+                                Готово
+                            </span>
+                        </div>
+                    </a>
+
+                    <a href="styles/claymorphism/index.html" class="style-card">
+                        <div class="style-preview preview-claymorphism"></div>
+                        <div class="style-card-content">
+                            <h3 class="style-name">Claymorphism</h3>
+                            <p class="style-desc">3D-подобные элементы с мягкими тенями</p>
+                            <span class="style-status status-ready">
+                                <span class="status-dot"></span>
+                                Готово
+                            </span>
+                        </div>
+                    </a>
+
+                    <a href="styles/brutalism/index.html" class="style-card">
+                        <div class="style-preview preview-brutalism"></div>
+                        <div class="style-card-content">
+                            <h3 class="style-name">Brutalism</h3>
+                            <p class="style-desc">Смелые цвета, сырая типографика, грубые формы</p>
+                            <span class="style-status status-ready">
+                                <span class="status-dot"></span>
+                                Готово
+                            </span>
+                        </div>
+                    </a>
+
+                    <a href="styles/minimalism/index.html" class="style-card">
+                        <div class="style-preview preview-minimalism"></div>
+                        <div class="style-card-content">
+                            <h3 class="style-name">Minimalism</h3>
+                            <p class="style-desc">Чистый дизайн, много пустого пространства</p>
+                            <span class="style-status status-ready">
+                                <span class="status-dot"></span>
+                                Готово
+                            </span>
+                        </div>
+                    </a>
+
+                    <a href="styles/flat-design/index.html" class="style-card">
+                        <div class="style-preview preview-flat">
+                            <div class="flat-shapes">
+                                <div class="flat-shape"></div>
+                                <div class="flat-shape"></div>
+                                <div class="flat-shape"></div>
+                            </div>
+                        </div>
+                        <div class="style-card-content">
+                            <h3 class="style-name">Flat Design</h3>
+                            <p class="style-desc">Плоские элементы без теней и градиентов</p>
+                            <span class="style-status status-ready">
+                                <span class="status-dot"></span>
+                                Готово
+                            </span>
+                        </div>
+                    </a>
+
+                    <a href="styles/material/index.html" class="style-card">
+                        <div class="style-preview preview-material"></div>
+                        <div class="style-card-content">
+                            <h3 class="style-name">Material Design</h3>
+                            <p class="style-desc">Google-стиль с тенями и анимациями</p>
+                            <span class="style-status status-ready">
+                                <span class="status-dot"></span>
+                                Готово
+                            </span>
+                        </div>
+                    </a>
+
+                    <a href="styles/dark-mode/index.html" class="style-card">
+                        <div class="style-preview preview-dark"></div>
+                        <div class="style-card-content">
+                            <h3 class="style-name">Dark Mode</h3>
+                            <p class="style-desc">Тёмная тема с неоновыми акцентами</p>
+                            <span class="style-status status-ready">
+                                <span class="status-dot"></span>
+                                Готово
+                            </span>
+                        </div>
+                    </a>
+
+                    <a href="styles/bento-grid/index.html" class="style-card">
+                        <div class="style-preview preview-bento"></div>
+                        <div class="style-card-content">
+                            <h3 class="style-name">Bento Grid</h3>
+                            <p class="style-desc">Apple-стиль сетка разных размеров</p>
+                            <span class="style-status status-ready">
+                                <span class="status-dot"></span>
+                                Готово
+                            </span>
+                        </div>
+                    </a>
+
+                    <a href="styles/gradient-mesh/index.html" class="style-card">
+                        <div class="style-preview preview-mesh"></div>
+                        <div class="style-card-content">
+                            <h3 class="style-name">Gradient Mesh</h3>
+                            <p class="style-desc">Анимированные градиентные фоны</p>
+                            <span class="style-status status-ready">
+                                <span class="status-dot"></span>
+                                Готово
+                            </span>
+                        </div>
+                    </a>
+
+                    <a href="styles/aurora/index.html" class="style-card">
+                        <div class="style-preview preview-aurora"></div>
+                        <div class="style-card-content">
+                            <h3 class="style-name">Aurora</h3>
+                            <p class="style-desc">Эффект северного сияния</p>
+                            <span class="style-status status-ready">
+                                <span class="status-dot"></span>
+                                Готово
+                            </span>
+                        </div>
+                    </a>
+
+                    <a href="styles/neon-cyberpunk/index.html" class="style-card">
+                        <div class="style-preview preview-neon"></div>
+                        <div class="style-card-content">
+                            <h3 class="style-name">Neon Cyberpunk</h3>
+                            <p class="style-desc">Неоновое свечение, глитч-эффекты</p>
+                            <span class="style-status status-ready">
+                                <span class="status-dot"></span>
+                                Готово
+                            </span>
+                        </div>
+                    </a>
+
+                    <a href="styles/swiss-design/index.html" class="style-card">
+                        <div class="style-preview preview-swiss"></div>
+                        <div class="style-card-content">
+                            <h3 class="style-name">Swiss Design</h3>
+                            <p class="style-desc">Строгая сетка, типографика, красный акцент</p>
+                            <span class="style-status status-ready">
+                                <span class="status-dot"></span>
+                                Готово
+                            </span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>UI Style Showcase • ЕдемЕдем • 2026</p>
+        </div>
+    </footer>
+</body>
+
+</html>
